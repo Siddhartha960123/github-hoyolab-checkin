@@ -1,12 +1,37 @@
 {
-  "requestId": "",
-  "target": "",
-  "finishedAt": null,
+  "requestId": "c37b97ce-61c5-4a49-ae9e-18164a2db941",
+  "target": "all",
+  "finishedAt": "2026-12-16T21:23:27.402Z",
   "results": {
-    "genshin": { "state": "idle", "message": "Ready to check in" },
-    "hsr": { "state": "idle", "message": "Ready to check in" },
-    "zzz": { "state": "idle", "message": "Ready to check in" },
-    "petit": { "state": "idle", "message": "Ready to check in" },
-    "endfield": { "state": "idle", "message": "Ready to check in" }
+    "genshin": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "Traveler, you've already checked in today~",
+      "updatedAt": "2026-12-16T21:23:25.666Z"
+    },
+    "hsr": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "You've already checked in today, Trailblazer~",
+      "updatedAt": "2026-12-16T21:23:26.105Z"
+    },
+    "zzz": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "You've already checked in, Proxy~",
+      "updatedAt": "2026-12-16T21:23:26.554Z"
+    },
+    "petit": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "You've already checked in today, Trailblazer~",
+      "updatedAt": "2026-12-16T21:23:27.402Z"
+    },
+    "endfield": {
+      "state": "error",
+      "message": "Check-in failed",
+      "detail": "SKPORT_ACCOUNT_TOKEN secret is missing in repository settings.",
+      "updatedAt": "2026-12-16T21:23:27.402Z"
+    }
   }
 }
