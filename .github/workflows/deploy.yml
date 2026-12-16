@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - 'github-hosted-game-checkin.zip'
+      - 'github-hoyolab-checkin-upload.zip'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
@@ -26,14 +26,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          persist-credentials: true
 
       - name: Extract uploaded ZIP
         run: |
           mkdir -p /tmp/game-checkin
-          unzip -o github-hosted-game-checkin.zip -d /tmp/game-checkin
-          cp -a /tmp/game-checkin/github-hoyolab-checkin/. .
+          unzip -o github-hoyolab-checkin-upload.zip -d /tmp/game-checkin
+          cp -a /tmp/game-checkin/. .
 
       - name: Commit extracted files
         run: |
@@ -52,4 +50,5 @@ jobs:
           path: ./site
 
       - name: Deploy website
+        id: deployment
         uses: actions/deploy-pages@v4
