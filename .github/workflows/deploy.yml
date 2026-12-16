@@ -1,14 +1,30 @@
 
-name: Extract ZIP and Deploy Website
+name: Game Check-in and Deploy
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - 'github-hoyolab-checkin-upload.zip'
       - '.github/workflows/deploy.yml'
+
   workflow_dispatch:
+    inputs:
+      target:
+        description: Select game
+        required: true
+        type: choice
+        options:
+          - all
+          - genshin
+          - hsr
+          - zzz
+          - petit
+          - endfield
+      request_id:
+        description: Dashboard request ID
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -16,30 +32,68 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: true
+  group: daily-game-checkin
+  cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract uploaded ZIP
+      - name: Extract website ZIP
         run: |
           mkdir -p /tmp/game-checkin
           unzip -o github-hoyolab-checkin-upload.zip -d /tmp/game-checkin
           cp -a /tmp/game-checkin/. .
 
-      - name: Commit extracted files
+          # Make the dashboard dispatch this same workflow
+          sed -i 's@actions/workflows/checkin.yml/dispatches@actions/workflows/deploy.yml/dispatches@g' site/index.html
+
+      - name: Commit website files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md site scripts .github/workflows/pages.yml .github/workflows/checkin.yml
-          git commit -m "Extract game check-in website" || echo "No changes"
-          git push
+
+          # IMPORTANT: Never push workflow files
+          git add README.md scripts site
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update game check-in website"
+            git push
+          fi
+
+      - name: Setup Node.js
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Claim game rewards
+        if: github.event_name == 'workflow_dispatch'
+        run: node scripts/checkin.mjs
+        env:
+          HOYOLAB_COOKIE: ${{ secrets.HOYOLAB_COOKIE }}
+          SKPORT_ACCOUNT_TOKEN: ${{ secrets.SKPORT_ACCOUNT_TOKEN }}
+          TARGET: ${{ inputs.target }}
+          REQUEST_ID: ${{ inputs.request_id }}
+
+      - name: Save claim results
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          git add site/status.json
+
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update daily check-in results"
+            git push
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
