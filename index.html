@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="One-page daily check-in dashboard for HoYoverse games, Petit Planet and Arknights: Endfield.">
+  <title>Daily Game Check-in</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c0f17;--panel:#151a26;--panel2:#1b2231;--line:#2a3447;--text:#f3f5fb;--muted:#9ca8bd;--accent:#a994ff;--accent2:#7c68e8;--ok:#54d6a0;--warn:#f0bd62;--bad:#ff7886;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 420px at 10% -8%,#292149 0%,transparent 62%),radial-gradient(850px 460px at 100% 0%,#102b38 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    .wrap{max-width:1080px;margin:0 auto;padding:34px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#a58bff,#6c60d6);box-shadow:0 10px 30px #7d6ae544;font-size:22px}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b7a9ff;font-weight:800}.brand h1{margin:1px 0 0;font-size:22px;letter-spacing:-.04em}.day{color:var(--muted);font-size:13px;text-align:right}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:14px 0 22px}.hero h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.055em;line-height:1.08;margin:0 0 9px}.hero p{margin:0;color:var(--muted);max-width:620px}.count{white-space:nowrap;border:1px solid var(--line);background:#151a26bd;border-radius:14px;padding:12px 16px;color:var(--muted);font-size:13px}.count strong{display:block;color:var(--text);font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+    .toolbar{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:#141a27e8;border:1px solid var(--line);border-radius:var(--radius);padding:13px;margin-bottom:18px;backdrop-filter:blur(12px)}.tokenbox{display:flex;gap:9px;align-items:center;min-width:0}.tokenbox label{font-size:12px;color:var(--muted);white-space:nowrap}.tokenbox input{width:100%;min-width:90px;background:#0d111b;border:1px solid #303b50;color:var(--text);border-radius:10px;padding:11px 12px;outline:none}.tokenbox input:focus{border-color:var(--accent)}button{font:inherit;cursor:pointer;border:0;transition:transform .15s,filter .15s,background .15s}button:disabled{opacity:.48;cursor:not-allowed;transform:none}.btn{padding:11px 15px;border-radius:11px;font-weight:750;white-space:nowrap}.primary{background:linear-gradient(135deg,#a995ff,#7c69e6);color:#101020;box-shadow:0 8px 24px #8876ea2e}.secondary{background:#252e40;color:#e5e9f4;border:1px solid #37445c}.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.hint{font-size:12px;color:var(--muted);margin:-7px 2px 20px}.hint a{color:#c3b7ff;text-decoration:none}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#1a2030,#131824);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0;box-shadow:0 12px 36px #00000018}.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.game{display:flex;align-items:center;gap:12px;min-width:0}.game-icon{height:48px;width:48px;border-radius:14px;background:#252b3d;display:grid;place-items:center;font-size:22px;flex:none;border:1px solid #ffffff0c}.game h3{margin:0;font-size:17px;letter-spacing:-.025em}.provider{font-size:11px;color:var(--muted);margin-top:3px}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:11px;color:var(--muted);white-space:nowrap}.state{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;margin:18px 0 15px;min-height:21px}.dot{width:8px;height:8px;border-radius:50%;background:#7e8ba2;flex:none}.state.claimed{color:var(--ok)}.state.claimed .dot{background:var(--ok);box-shadow:0 0 12px #54d6a077}.state.already{color:var(--ok)}.state.already .dot{background:var(--ok)}.state.error{color:var(--bad)}.state.error .dot{background:var(--bad)}.state.running{color:#c2b5ff}.state.running .dot{background:var(--accent);animation:pulse 1.2s infinite}.state.idle .dot{background:#77849a}@keyframes pulse{50%{opacity:.25;transform:scale(.75)}}.result-detail{min-height:18px;color:var(--muted);font-size:12px;margin-top:-8px;margin-bottom:14px;overflow-wrap:anywhere}.card-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.card-actions .btn{padding:9px 13px;font-size:13px}.stamp{font-size:11px;color:#78869e;text-align:right}.full{grid-column:1/-1}.security{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);background:#131925c9;padding:16px 18px;color:var(--muted);font-size:12px}.security strong{color:#e5e9f4}.security-title{display:flex;align-items:center;gap:8px;color:#e5e9f4;font-weight:750;margin-bottom:5px;font-size:13px}.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222a3b;border:1px solid #3a4760;color:#eef1f8;padding:11px 16px;border-radius:12px;box-shadow:0 10px 35px #0008;max-width:min(90vw,700px);font-size:13px;z-index:5;display:none}.notice.show{display:block}.footer{margin-top:24px;text-align:center;color:#748198;font-size:11px}
+    @media(max-width:760px){.wrap{padding:22px 14px 42px}.hero{align-items:flex-start;flex-direction:column}.count{display:flex;align-items:center;gap:10px;width:100%;justify-content:space-between}.count strong{display:inline}.toolbar{grid-template-columns:1fr 1fr}.tokenbox{grid-column:1/-1;display:block}.tokenbox label{display:block;margin:0 0 6px}.toolbar .btn{width:100%}.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start}.day{max-width:120px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">✦</div><div><div class="eyebrow">Daily rewards</div><h1>Game Check-in Hub</h1></div></div>
+      <div class="day" id="today">Loading date…</div>
+    </header>
+    <section class="hero">
+      <div><h2>All your check-ins.<br>One page.</h2><p>Claim daily rewards for your HoYoverse games, Petit Planet and Arknights: Endfield without opening their check-in pages.</p></div>
+      <div class="count"><span>Completed today</span><strong id="completion">0 / 5</strong></div>
+    </section>
+    <section class="toolbar" aria-label="Check-in controls">
+      <div class="tokenbox"><label for="githubToken">Temporary GitHub token</label><input id="githubToken" type="password" autocomplete="off" spellcheck="false" placeholder="Paste fine-grained PAT (not saved)"></div>
+      <button class="btn secondary" id="refreshBtn" type="button">↻ Refresh status</button>
+      <button class="btn primary" id="claimAllBtn" type="button">✦ Claim all 5</button>
+    </section>
+    <div class="hint">The token is held only in this page's memory. Create a fine-grained token restricted to this repository with <b>Actions: Read and write</b>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create token ↗</a></div>
+    <section class="grid" id="games">
+      <article class="card" data-game="genshin"><div class="card-top"><div class="game"><div class="game-icon">✧</div><div><h3>Genshin Impact</h3><div class="provider">HoYoLAB · Daily Check-in</div></div></div><span class="pill">HOYOLAB</span></div><div class="state idle"><i class="dot"></i><span class="state-text">Ready to check in</span></div><div class="result-detail">Waiting for your claim.</div><div class="card-actions"><button class="btn secondary claim-btn" type="button">Claim reward</button><span class="stamp"></span></div></article>
+      <article class="card" data-game="hsr"><div class="card-top"><div class="game"><div class="game-icon">✦</div><div><h3>Honkai: Star Rail</h3><div class="provider">HoYoLAB · Daily Check-in</div></div></div><span class="pill">HOYOLAB</span></div><div class="state idle"><i class="dot"></i><span class="state-text">Ready to check in</span></div><div class="result-detail">Waiting for your claim.</div><div class="card-actions"><button class="btn secondary claim-btn" type="button">Claim reward</button><span class="stamp"></span></div></article>
+      <article class="card" data-game="zzz"><div class="card-top"><div class="game"><div class="game-icon">◈</div><div><h3>Zenless Zone Zero</h3><div class="provider">HoYoLAB · Daily Check-in</div></div></div><span class="pill">HOYOLAB</span></div><div class="state idle"><i class="dot"></i><span class="state-text">Ready to check in</span></div><div class="result-detail">Waiting for your claim.</div><div class="card-actions"><button class="btn secondary claim-btn" type="button">Claim reward</button><span class="stamp"></span></div></article>
+      <article class="card" data-game="petit"><div class="card-top"><div class="game"><div class="game-icon">❀</div><div><h3>Petit Planet</h3><div class="provider">HoYoLAB · Daily Check-in</div></div></div><span class="pill">HOYOLAB</span></div><div class="state idle"><i class="dot"></i><span class="state-text">Ready to check in</span></div><div class="result-detail">Waiting for your claim.</div><div class="card-actions"><button class="btn secondary claim-btn" type="button">Claim reward</button><span class="stamp"></span></div></article>
+      <article class="card full" data-game="endfield"><div class="card-top"><div class="game"><div class="game-icon">⚙</div><div><h3>Arknights: Endfield</h3><div class="provider">SKPORT · Daily Attendance</div></div></div><span class="pill">SKPORT</span></div><div class="state idle"><i class="dot"></i><span class="state-text">Ready to check in</span></div><div class="result-detail">Waiting for your claim.</div><div class="card-actions"><button class="btn secondary claim-btn" type="button">Claim reward</button><span class="stamp"></span></div></article>
+    </section>
+    <section class="security"><div class="security-title">▣ Account security</div><strong>Your game credentials never go into this webpage.</strong> Add your HoYoLAB cookie and SKPORT account token once as encrypted GitHub repository secrets. The website only sends a request to GitHub Actions; the actual game APIs are called from GitHub-hosted runners. Never paste your HoYoLAB or SKPORT session tokens into the GitHub token box.</section>
+    <div class="footer">Unofficial community API integration · Not affiliated with HoYoverse or Gryphline</div>
+  </main>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script>
+  (() => {
+    const ids = ['genshin','hsr','zzz','petit','endfield'];
+    const names = {genshin:'Genshin Impact',hsr:'Honkai: Star Rail',zzz:'Zenless Zone Zero',petit:'Petit Planet',endfield:'Arknights: Endfield'};
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    let busy = false;
+    let lastStatus = null;
+    const config = window.CHECKIN_CONFIG || {};
+    function repoDetails(){
+      const host = location.hostname;
+      const path = location.pathname.split('/').filter(Boolean);
+      const inferredOwner = host.endsWith('.github.io') ? host.split('.')[0] : '';
+      const owner = config.owner || inferredOwner;
+      const inferredRepo = host.endsWith('.github.io') ? (path[0] || `${inferredOwner}.github.io`) : '';
+      return {owner, repo:config.repo || inferredRepo, branch:config.branch || 'main'};
+    }
+    const repo = repoDetails();
+    const tokenInput = $('#githubToken');
+    function notify(message){const n=$('#notice');n.textContent=message;n.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>n.classList.remove('show'),6000)}
+    function setCard(id, data={}){
+      const card=$(`[data-game="${id}"]`); if(!card)return;
+      const state=data.state || 'idle';
+      const msg=data.message || (state==='idle'?'Ready to check in':'');
+      const stateEl=$('.state',card);stateEl.className=`state ${state}`;
+      $('.state-text',card).textContent=msg;
+      $('.result-detail',card).textContent=data.detail || data.reward || '';
+      $('.stamp',card).textContent=data.updatedAt ? new Date(data.updatedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '';
+    }
+    function localDateKey(date){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
+    function updateCount(){
+      const todayKey=localDateKey(new Date());
+      const done=ids.filter(id=>{
+        const item=lastStatus?.results?.[id];
+        return item?.updatedAt && localDateKey(new Date(item.updatedAt))===todayKey && ['claimed','already'].includes(item.state);
+      }).length;
+      $('#completion').textContent=`${done} / 5`;
+    }
+    async function readStatus(){
+      const url=new URL('status.json',document.baseURI);url.searchParams.set('t',Date.now());
+      const response=await fetch(url,{cache:'no-store'});
+      if(!response.ok)throw new Error(`Could not read status.json (${response.status})`);
+      const data=await response.json();lastStatus=data;
+      const todayKey=localDateKey(new Date());
+      for(const id of ids){
+        const item=data.results?.[id]||{};
+        const itemKey=item.updatedAt?localDateKey(new Date(item.updatedAt)):'';
+        if(itemKey && itemKey!==todayKey){
+          setCard(id,{state:'idle',message:'Not checked in today',detail:`Last result: ${item.message||'No record'} · ${new Date(item.updatedAt).toLocaleDateString()}`});
+        }else if(!item.updatedAt && ['claimed','already','error'].includes(item.state)){
+          setCard(id,{state:'idle',message:'Not checked in today',detail:'No check-in recorded for today.'});
+        }else setCard(id,item);
+      }
+      updateCount();return data;
+    }
+    function getToken(){const token=tokenInput.value.trim();if(!token){notify('Paste your temporary GitHub token first.');tokenInput.focus();return null;}return token}
+    function setBusy(value){busy=value;$('#claimAllBtn').disabled=value;$('#refreshBtn').disabled=value;$$('.claim-btn').forEach(b=>b.disabled=value)}
+    function requestId(){return (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`)}
+    async function dispatch(target){
+      const token=getToken();if(!token)return;
+      if(!repo.owner||!repo.repo){notify('Could not detect your GitHub repository. Fill owner and repo in config.js.');return}
+      const id=requestId();
+      const body={ref:repo.branch,inputs:{target,request_id:id}};
+      const url=`https://api.github.com/repos/${encodeURIComponent(repo.owner)}/${encodeURIComponent(repo.repo)}/actions/workflows/deploy.yml/dispatches`;
+      const response=await fetch(url,{method:'POST',headers:{'Accept':'application/vnd.github+json','Authorization':`Bearer ${token}`,'X-GitHub-Api-Version':'2026-03-10','Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(response.status!==200 && response.status!==204){let detail='';try{const j=await response.json();detail=j.message||''}catch{};throw new Error(`GitHub could not start the workflow (${response.status}). ${detail}`)}
+      ids.filter(x=>target==='all'||x===target).forEach(x=>setCard(x,{state:'running',message:'Claim request sent to GitHub…',detail:'Waiting for the check-in result.'}));
+      notify(`GitHub started ${target==='all'?'all five check-ins':names[target]+' check-in'}.`);
+      const started=Date.now();
+      while(Date.now()-started<8*60*1000){
+        await new Promise(r=>setTimeout(r,5000));
+        try{
+          const data=await readStatus();
+          if(data.requestId===id){
+            const selected=target==='all'?ids:[target];
+            for(const game of selected)setCard(game,data.results?.[game]||{state:'error',message:'No result returned'});
+            updateCount();
+            const failed=selected.filter(game=>data.results?.[game]?.state==='error');
+            notify(failed.length?`Finished with ${failed.length} error(s). Check the game cards.`:'Check-in workflow finished. Results updated.');
+            return;
+          }
+        }catch(e){/* Pages deployment may still be publishing status.json. */}
+      }
+      notify('The workflow is taking longer than expected. Check the Actions tab in your GitHub repository.');
+    }
+    async function run(target){
+      if(busy)return;setBusy(true);
+      try{await dispatch(target)}catch(e){notify(e.message||'Could not start check-in.');}
+      finally{setBusy(false)}
+    }
+    $('#claimAllBtn').addEventListener('click',()=>run('all'));
+    $('#refreshBtn').addEventListener('click',async()=>{try{await readStatus();notify('Status refreshed.')}catch(e){notify(e.message)}});
+    $$('.claim-btn').forEach(btn=>btn.addEventListener('click',()=>run(btn.closest('[data-game]').dataset.game)));
+    $('#today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+    readStatus().catch(()=>notify('Could not load check-in status yet. Configure and publish the GitHub repository first.'));
+  })();
+  </script>
+</body>
+</html>
