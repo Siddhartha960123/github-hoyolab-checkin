@@ -1,12 +1,37 @@
 {
-  "requestId": "",
-  "target": "",
-  "finishedAt": null,
+  "requestId": "7592c914-692c-4def-8d7e-52d5c02ff83e",
+  "target": "all",
+  "finishedAt": "2026-12-16T21:37:36.828Z",
   "results": {
-    "genshin": { "state": "idle", "message": "Ready to check in" },
-    "hsr": { "state": "idle", "message": "Ready to check in" },
-    "zzz": { "state": "idle", "message": "Ready to check in" },
-    "petit": { "state": "idle", "message": "Ready to check in" },
-    "endfield": { "state": "idle", "message": "Ready to check in" }
+    "genshin": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "Traveler, you've already checked in today~",
+      "updatedAt": "2026-12-16T21:37:32.407Z"
+    },
+    "hsr": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "You've already checked in today, Trailblazer~",
+      "updatedAt": "2026-12-16T21:37:32.952Z"
+    },
+    "zzz": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "You've already checked in, Proxy~",
+      "updatedAt": "2026-12-16T21:37:33.726Z"
+    },
+    "petit": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "You've already checked in today, Trailblazer~",
+      "updatedAt": "2026-12-16T21:37:34.731Z"
+    },
+    "endfield": {
+      "state": "already",
+      "message": "Already claimed today",
+      "detail": "StormLantern · Asia: already claimed",
+      "updatedAt": "2026-12-16T21:37:36.828Z"
+    }
   }
 }
