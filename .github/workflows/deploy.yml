@@ -1,0 +1,55 @@
+
+name: Extract ZIP and Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'github-hosted-game-checkin.zip'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract uploaded ZIP
+        run: |
+          mkdir -p /tmp/game-checkin
+          unzip -o github-hosted-game-checkin.zip -d /tmp/game-checkin
+          cp -a /tmp/game-checkin/github-hoyolab-checkin/. .
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md site scripts .github/workflows/pages.yml .github/workflows/checkin.yml
+          git commit -m "Extract game check-in website" || echo "No changes"
+          git push
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./site
+
+      - name: Deploy website
+        uses: actions/deploy-pages@v4
