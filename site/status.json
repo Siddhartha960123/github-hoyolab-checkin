@@ -1,37 +1,12 @@
 {
-  "requestId": "d083fe84-1d13-49a1-8d56-c372da37c3fe",
-  "target": "all",
-  "finishedAt": "2026-12-16T21:16:53.849Z",
+  "requestId": "",
+  "target": "",
+  "finishedAt": null,
   "results": {
-    "genshin": {
-      "state": "error",
-      "message": "Check-in failed",
-      "detail": "HOYOLAB_COOKIE secret is missing in repository settings.",
-      "updatedAt": "2026-12-16T21:16:53.849Z"
-    },
-    "hsr": {
-      "state": "error",
-      "message": "Check-in failed",
-      "detail": "HOYOLAB_COOKIE secret is missing in repository settings.",
-      "updatedAt": "2026-12-16T21:16:53.849Z"
-    },
-    "zzz": {
-      "state": "error",
-      "message": "Check-in failed",
-      "detail": "HOYOLAB_COOKIE secret is missing in repository settings.",
-      "updatedAt": "2026-12-16T21:16:53.849Z"
-    },
-    "petit": {
-      "state": "error",
-      "message": "Check-in failed",
-      "detail": "HOYOLAB_COOKIE secret is missing in repository settings.",
-      "updatedAt": "2026-12-16T21:16:53.849Z"
-    },
-    "endfield": {
-      "state": "error",
-      "message": "Check-in failed",
-      "detail": "SKPORT_ACCOUNT_TOKEN secret is missing in repository settings.",
-      "updatedAt": "2026-12-16T21:16:53.849Z"
-    }
+    "genshin": { "state": "idle", "message": "Ready to check in" },
+    "hsr": { "state": "idle", "message": "Ready to check in" },
+    "zzz": { "state": "idle", "message": "Ready to check in" },
+    "petit": { "state": "idle", "message": "Ready to check in" },
+    "endfield": { "state": "idle", "message": "Ready to check in" }
   }
 }
