@@ -28,8 +28,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: daily-game-checkin
@@ -38,13 +36,12 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - name: Extract website ZIP
         run: |
@@ -52,19 +49,23 @@ jobs:
           unzip -o github-hoyolab-checkin-upload.zip -d /tmp/game-checkin
           cp -a /tmp/game-checkin/. .
 
-          # Make the dashboard dispatch this same workflow
           sed -i 's@actions/workflows/checkin.yml/dispatches@actions/workflows/deploy.yml/dispatches@g' site/index.html
+
+          # Publish dashboard at repository root
+          cp site/index.html index.html
+          cp site/config.js config.js
+          cp site/status.json status.json
+          touch .nojekyll
 
       - name: Commit website files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # IMPORTANT: Never push workflow files
-          git add README.md scripts site
+          git add README.md scripts site index.html config.js status.json .nojekyll
 
           if ! git diff --cached --quiet; then
-            git commit -m "Update game check-in website"
+            git commit -m "Publish game check-in dashboard"
             git push
           fi
 
@@ -86,7 +87,8 @@ jobs:
       - name: Save claim results
         if: github.event_name == 'workflow_dispatch'
         run: |
-          git add site/status.json
+          cp site/status.json status.json
+          git add site/status.json status.json
 
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
@@ -94,15 +96,3 @@ jobs:
             git commit -m "Update daily check-in results"
             git push
           fi
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: ./site
-
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
