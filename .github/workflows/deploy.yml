@@ -29,7 +29,7 @@ on:
         default: ''
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -44,7 +44,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP and locate site
+      - name: Extract project ZIP, prepare branch files and locate site
         id: project
         shell: bash
         run: |
@@ -52,7 +52,6 @@ jobs:
           ARCHIVE="github-hoyolab-checkin-project-files.zip"
           if [ ! -f "$ARCHIVE" ]; then
             echo "ERROR: $ARCHIVE was not found in the repository root."
-            echo "Repository root contents:"
             ls -la
             exit 1
           fi
@@ -81,7 +80,20 @@ jobs:
 
           echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
           echo "site_dir=$SITE_DIR" >> "$GITHUB_OUTPUT"
-          echo "Project files found. Website directory: $SITE_DIR"
+
+          # Restore branch-root website files as well as the Actions Pages artifact.
+          rm -rf scripts site
+          cp -a "$PROJECT_DIR/scripts" ./scripts
+          cp -a "$PROJECT_DIR/site" ./site
+
+          # The dashboard must dispatch this same workflow for reward claims.
+          sed -i 's@actions/workflows/checkin.yml/dispatches@actions/workflows/deploy.yml/dispatches@g' site/index.html
+          cp site/index.html ./index.html
+          cp site/config.js ./config.js
+          cp site/status.json ./status.json
+          touch .nojekyll
+
+          echo "Project files prepared in repository root and Pages site: $SITE_DIR"
 
       - name: Set up Node.js
         if: github.event_name == 'workflow_dispatch'
@@ -99,6 +111,31 @@ jobs:
           REQUEST_ID: ${{ inputs.request_id || github.run_id }}
         run: node scripts/checkin.mjs
 
+      - name: Synchronize check-in status to branch files
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          cp "${{ steps.project.outputs.site_dir }}/status.json" site/status.json
+          cp site/status.json status.json
+
+      - name: Commit website files to main
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts site index.html config.js status.json .nojekyll
+          if ! git diff --cached --quiet; then
+            git commit -m 'Publish game check-in dashboard files'
+            git push
+          fi
+
+      - name: Prepare GitHub Pages artifact
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pages-site
+          cp index.html config.js status.json /tmp/pages-site/
+          touch /tmp/pages-site/.nojekyll
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -106,7 +143,7 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages
-          path: ${{ steps.project.outputs.site_dir }}
+          path: /tmp/pages-site
 
   deploy:
     needs: build
