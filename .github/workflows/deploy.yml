@@ -1,0 +1,120 @@
+name: Game Check-in and Deploy
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'github-hoyolab-checkin-project-files.zip'
+      - '.github/workflows/deploy.yml'
+
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Select which game's daily reward to claim
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - genshin
+          - hsr
+          - zzz
+          - petit
+          - endfield
+      request_id:
+        description: Dashboard request ID
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: game-checkin-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP and locate site
+        id: project
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="github-hoyolab-checkin-project-files.zip"
+          if [ ! -f "$ARCHIVE" ]; then
+            echo "ERROR: $ARCHIVE was not found in the repository root."
+            echo "Repository root contents:"
+            ls -la
+            exit 1
+          fi
+
+          EXTRACT_DIR="$RUNNER_TEMP/game-checkin-project"
+          rm -rf "$EXTRACT_DIR"
+          mkdir -p "$EXTRACT_DIR"
+          unzip -q "$ARCHIVE" -d "$EXTRACT_DIR"
+
+          SITE_INDEX="$(find "$EXTRACT_DIR" -type f -path '*/site/index.html' -print -quit)"
+          if [ -z "$SITE_INDEX" ]; then
+            echo "ERROR: The ZIP does not contain site/index.html."
+            find "$EXTRACT_DIR" -maxdepth 5 -type f -print | sort
+            exit 1
+          fi
+
+          SITE_DIR="$(dirname "$SITE_INDEX")"
+          PROJECT_DIR="$(dirname "$SITE_DIR")"
+          for required in scripts/checkin.mjs site/config.js site/status.json; do
+            if [ ! -f "$PROJECT_DIR/$required" ]; then
+              echo "ERROR: The project ZIP is missing $required"
+              find "$EXTRACT_DIR" -maxdepth 5 -type f -print | sort
+              exit 1
+            fi
+          done
+
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+          echo "site_dir=$SITE_DIR" >> "$GITHUB_OUTPUT"
+          echo "Project files found. Website directory: $SITE_DIR"
+
+      - name: Set up Node.js
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run game check-in
+        if: github.event_name == 'workflow_dispatch'
+        working-directory: ${{ steps.project.outputs.project_dir }}
+        env:
+          HOYOLAB_COOKIE: ${{ secrets.HOYOLAB_COOKIE }}
+          SKPORT_ACCOUNT_TOKEN: ${{ secrets.SKPORT_ACCOUNT_TOKEN }}
+          TARGET: ${{ inputs.target || 'all' }}
+          REQUEST_ID: ${{ inputs.request_id || github.run_id }}
+        run: node scripts/checkin.mjs
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ steps.project.outputs.site_dir }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
