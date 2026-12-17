@@ -1,0 +1,12 @@
+{
+  "requestId": "",
+  "target": "",
+  "finishedAt": null,
+  "results": {
+    "genshin": { "state": "idle", "message": "Ready to check in" },
+    "hsr": { "state": "idle", "message": "Ready to check in" },
+    "zzz": { "state": "idle", "message": "Ready to check in" },
+    "petit": { "state": "idle", "message": "Ready to check in" },
+    "endfield": { "state": "idle", "message": "Ready to check in" }
+  }
+}
