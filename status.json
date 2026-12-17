@@ -1,12 +1,37 @@
 {
-  "requestId": "",
-  "target": "",
-  "finishedAt": null,
+  "requestId": "a9d25349-226e-498e-9330-cb95aedfdd55",
+  "target": "all",
+  "finishedAt": "2026-12-17T16:57:38.881Z",
   "results": {
-    "genshin": { "state": "idle", "message": "Ready to check in" },
-    "hsr": { "state": "idle", "message": "Ready to check in" },
-    "zzz": { "state": "idle", "message": "Ready to check in" },
-    "petit": { "state": "idle", "message": "Ready to check in" },
-    "endfield": { "state": "idle", "message": "Ready to check in" }
+    "genshin": {
+      "state": "claimed",
+      "message": "Successfully claimed today",
+      "detail": "OK",
+      "updatedAt": "2026-12-17T16:57:30.757Z"
+    },
+    "hsr": {
+      "state": "claimed",
+      "message": "Successfully claimed today",
+      "detail": "OK",
+      "updatedAt": "2026-12-17T16:57:31.711Z"
+    },
+    "zzz": {
+      "state": "claimed",
+      "message": "Successfully claimed today",
+      "detail": "OK",
+      "updatedAt": "2026-12-17T16:57:34.527Z"
+    },
+    "petit": {
+      "state": "claimed",
+      "message": "Successfully claimed today",
+      "detail": "OK",
+      "updatedAt": "2026-12-17T16:57:35.550Z"
+    },
+    "endfield": {
+      "state": "claimed",
+      "message": "Successfully claimed today",
+      "detail": "StormLantern · Asia: Talosian Credit Notes|T-Creds ×3000",
+      "updatedAt": "2026-12-17T16:57:38.881Z"
+    }
   }
 }
