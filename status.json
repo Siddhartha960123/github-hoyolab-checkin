@@ -1,37 +1,37 @@
 {
-  "requestId": "5332ddb8-f022-4dd7-a0dc-188582299bd3",
+  "requestId": "18ee22b1-8cbe-457a-8fd8-8a794a27f5ca",
   "target": "all",
-  "finishedAt": "2026-12-25T15:47:58.969Z",
+  "finishedAt": "2026-12-25T16:43:30.338Z",
   "results": {
     "genshin": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-25T15:47:53.901Z"
+      "updatedAt": "2026-12-25T16:43:22.091Z"
     },
     "hsr": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-25T15:47:54.754Z"
+      "updatedAt": "2026-12-25T16:43:22.926Z"
     },
     "zzz": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-25T15:47:55.507Z"
+      "updatedAt": "2026-12-25T16:43:24.261Z"
     },
     "petit": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-25T15:47:56.122Z"
+      "updatedAt": "2026-12-25T16:43:27.600Z"
     },
     "endfield": {
       "state": "claimed",
       "message": "Successfully claimed today",
-      "detail": "StormLantern · Asia: Protoprism ×3",
-      "updatedAt": "2026-12-25T15:47:58.969Z"
+      "detail": "StormLantern · Asia: Intermediate Combat Record ×3",
+      "updatedAt": "2026-12-25T16:43:30.338Z"
     }
   }
 }
