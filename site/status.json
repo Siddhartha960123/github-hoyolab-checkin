@@ -1,37 +1,37 @@
 {
-  "requestId": "497d51e1-f4cf-48f3-9625-527f28e46629",
+  "requestId": "5332ddb8-f022-4dd7-a0dc-188582299bd3",
   "target": "all",
-  "finishedAt": "2026-12-24T05:38:43.096Z",
+  "finishedAt": "2026-12-25T15:47:58.969Z",
   "results": {
     "genshin": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-24T05:38:38.216Z"
+      "updatedAt": "2026-12-25T15:47:53.901Z"
     },
     "hsr": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-24T05:38:39.078Z"
+      "updatedAt": "2026-12-25T15:47:54.754Z"
     },
     "zzz": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-24T05:38:39.836Z"
+      "updatedAt": "2026-12-25T15:47:55.507Z"
     },
     "petit": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-24T05:38:40.428Z"
+      "updatedAt": "2026-12-25T15:47:56.122Z"
     },
     "endfield": {
       "state": "claimed",
       "message": "Successfully claimed today",
-      "detail": "StormLantern · Asia: Oroberyl ×80",
-      "updatedAt": "2026-12-24T05:38:43.096Z"
+      "detail": "StormLantern · Asia: Protoprism ×3",
+      "updatedAt": "2026-12-25T15:47:58.969Z"
     }
   }
 }
