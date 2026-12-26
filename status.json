@@ -1,37 +1,37 @@
 {
-  "requestId": "18ee22b1-8cbe-457a-8fd8-8a794a27f5ca",
+  "requestId": "5fa7b0ab-5f21-48f9-bd61-53ead25903b4",
   "target": "all",
-  "finishedAt": "2026-12-25T16:43:30.338Z",
+  "finishedAt": "2026-12-26T18:50:31.944Z",
   "results": {
     "genshin": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-25T16:43:22.091Z"
+      "updatedAt": "2026-12-26T18:50:26.310Z"
     },
     "hsr": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-25T16:43:22.926Z"
+      "updatedAt": "2026-12-26T18:50:27.303Z"
     },
     "zzz": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-25T16:43:24.261Z"
+      "updatedAt": "2026-12-26T18:50:28.126Z"
     },
     "petit": {
       "state": "claimed",
       "message": "Successfully claimed today",
       "detail": "OK",
-      "updatedAt": "2026-12-25T16:43:27.600Z"
+      "updatedAt": "2026-12-26T18:50:28.978Z"
     },
     "endfield": {
       "state": "claimed",
       "message": "Successfully claimed today",
-      "detail": "StormLantern · Asia: Intermediate Combat Record ×3",
-      "updatedAt": "2026-12-25T16:43:30.338Z"
+      "detail": "StormLantern · Asia: Arms INSP Kit ×3",
+      "updatedAt": "2026-12-26T18:50:31.944Z"
     }
   }
 }
